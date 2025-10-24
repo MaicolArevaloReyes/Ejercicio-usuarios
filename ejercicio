@@ -1,0 +1,20 @@
+
+CREATE TABLE usuarios (
+id SERIAL PRIMARY KEY,
+nombre VARCHAR(100),
+correo VARCHAR(100),
+edad INT
+);
+
+
+/*INSERTAR*/
+insert into usuarios (nombre , correo, edad) values ('maicol', 'maicolarevalo0701@gmail.com', 24);
+
+/*MOSTRAR*/
+select * from usuarios;
+
+/*ACTUALIZAR*/
+UPDATE usuarios set nombre = 'marlon' , correo = 'zumakill321@gmail.com' , edad = 28 WHERE usuarios.id = 3;
+
+/*ELIMINAR*/
+DELETE FROM usuarios WHERE usuarios.id = 1;

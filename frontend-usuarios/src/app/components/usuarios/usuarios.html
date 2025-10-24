@@ -1,0 +1,62 @@
+<div class="container">
+  <h2 class="title">Gestión de Usuarios</h2>
+
+  <!-- Formulario para agregar usuario -->
+  <div class="card form-agregar">
+    <h3 class="subtitle">Agregar nuevo usuario</h3>
+    <div class="form-fields">
+      <input class="input-field" [(ngModel)]="nuevoUsuario.nombre" placeholder="Nombre" />
+      <input class="input-field" [(ngModel)]="nuevoUsuario.correo" placeholder="Correo" />
+      <input class="input-field" type="number" [(ngModel)]="nuevoUsuario.edad" placeholder="Edad" />
+      <button class="btn btn-add" (click)="agregarUsuario()">Agregar</button>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Tabla de usuarios -->
+  <div class="card">
+    <h3 class="subtitle">Lista de usuarios</h3>
+    <table class="usuarios-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Edad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let usuario of usuarios">
+          <td>{{ usuario.id }}</td>
+          <td>{{ usuario.nombre }}</td>
+          <td>{{ usuario.correo }}</td>
+          <td>{{ usuario.edad }}</td>
+          <td class="acciones">
+            <button class="btn btn-edit" (click)="editarUsuario(usuario)">Editar</button>
+            <button class="btn btn-delete" (click)="eliminarUsuario(usuario.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modo edición activo -->
+  <div *ngIf="editando" class="overlay">
+    <div class="modal-editar">
+      <h3>Editar usuario</h3>
+      <input class="input-field" [(ngModel)]="usuarioEditado!.nombre" placeholder="Nombre" />
+      <input class="input-field" [(ngModel)]="usuarioEditado!.correo" placeholder="Correo" />
+      <input class="input-field" type="number" [(ngModel)]="usuarioEditado!.edad" placeholder="Edad" />
+      <div class="botones-editar">
+        <button class="btn btn-save" (click)="actualizarUsuario()">Guardar cambios</button>
+        <button class="btn btn-cancel" (click)="cancelarEdicion()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="mostrarToast" class="toast" [ngClass]="tipoToast">
+  {{ mensajeToast }}
+  </div>
+</div>
